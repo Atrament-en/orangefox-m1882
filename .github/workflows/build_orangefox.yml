@@ -61,14 +61,24 @@ jobs:
           chmod +x "${GITHUB_WORKSPACE}/fox_12.1/device/meizu/m1882/vendorsetup.sh"
 
       - name: Build OrangeFox recoveryimage
+        shell: bash
         run: |
-          cd "${GITHUB_WORKSPACE}/fox_12.1"
+          set +e
+          set +o pipefail
+          cd "${GITHUB_WORKSPACE}/fox_12.1" || exit 1
           export ALLOW_MISSING_DEPENDENCIES=true
           export FOX_BUILD_DEVICE=m1882
           export LC_ALL=C
+          echo "=== Checking device tree ==="
+          ls -la device/meizu/m1882
+          echo "=== Sourcing envsetup.sh ==="
           source build/envsetup.sh
-          lunch "twrp_m1882-${{ inputs.build_variant }}"
-          mka recoveryimage
+          env_rc=$?
+          echo "envsetup exit code: $env_rc"
+          echo "=== Running lunch ==="
+          lunch "twrp_m1882-${{ inputs.build_variant }}" || { echo "ERROR: lunch failed"; exit 1; }
+          echo "=== Building recoveryimage ==="
+          mka recoveryimage || { echo "ERROR: mka recoveryimage failed"; exit 1; }
 
       - name: Collect artifacts
         run: |
