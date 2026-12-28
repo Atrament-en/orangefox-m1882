@@ -7,20 +7,22 @@
 FDEVICE="m1882"
 
 fox_get_target_device() {
-    local chkdev=$(echo "$BASH_SOURCE" | grep -w "$FDEVICE")
+    local chkdev
+    chkdev=$(echo "${BASH_SOURCE:-}" | grep -w "$FDEVICE" || true)
     if [ -n "$chkdev" ]; then
         FOX_BUILD_DEVICE="$FDEVICE"
     else
-        chkdev=$(set | grep BASH_ARGV | grep -w "$FDEVICE")
+        chkdev=$(set | grep BASH_ARGV | grep -w "$FDEVICE" || true)
         [ -n "$chkdev" ] && FOX_BUILD_DEVICE="$FDEVICE"
     fi
+    true
 }
 
-if [ -z "$1" -a -z "$FOX_BUILD_DEVICE" ]; then
+if [ -z "${1:-}" ] && [ -z "${FOX_BUILD_DEVICE:-}" ]; then
     fox_get_target_device
 fi
 
-if [ "$1" = "$FDEVICE" -o "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
+if [ "${1:-}" = "$FDEVICE" ] || [ "${FOX_BUILD_DEVICE:-}" = "$FDEVICE" ]; then
     # Target / Build metadata
     export FOX_TARGET_DEVICES="m1882"
     export TARGET_DEVICE_ALT="m1882,meizu_16th,16th"
