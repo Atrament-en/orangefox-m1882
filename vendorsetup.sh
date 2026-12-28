@@ -23,13 +23,13 @@ if [ -z "${1:-}" ] && [ -z "${FOX_BUILD_DEVICE:-}" ]; then
 fi
 
 if [ "${1:-}" = "$FDEVICE" ] || [ "${FOX_BUILD_DEVICE:-}" = "$FDEVICE" ]; then
-    # Target / Build metadata
+    # Target / Build metadata (fox_12.1 uses FOX_MAINTAINER_PATCH_VERSION instead of obsolete FOX_VERSION)
     export FOX_TARGET_DEVICES="m1882"
     export TARGET_DEVICE_ALT="m1882,meizu_16th,16th"
     export FOX_BUILD_TYPE="Unofficial"
-    export FOX_VERSION="R12.1_m1882_A15"
+    export FOX_MAINTAINER_PATCH_VERSION="1"
     export FOX_VARIANT="default"
-    export FOX_USE_TWRP_RECOVERY_IMAGE_BUILDER=1
+    export OF_MAINTAINER="m1882-community"
 
     # Display (Meizu 16th: 1080x2160 AMOLED, no notch)
     export OF_SCREEN_H=2160
@@ -48,7 +48,6 @@ if [ "${1:-}" = "$FDEVICE" ] || [ "${FOX_BUILD_DEVICE:-}" = "$FDEVICE" ]; then
     export OF_USE_MAGISKBOOT=1
     export OF_USE_MAGISKBOOT_FOR_ALL_PATCHES=1
     export OF_USE_GREEN_LED=0
-    export OF_USE_NEW_MAGISKBOOT=1
     export FOX_ENABLE_APP_MANAGER=1
     export FOX_USE_BASH_SHELL=1
     export FOX_ASH_IS_BASH=1
@@ -62,13 +61,8 @@ if [ "${1:-}" = "$FDEVICE" ] || [ "${FOX_BUILD_DEVICE:-}" = "$FDEVICE" ]; then
 
     # Compatibility
     export OF_NO_TREBLE_COMPATIBILITY_CHECK=1
-    export OF_NO_MIUI_PATCH_WARNING=1
     export OF_SKIP_MULTIUSER_FOLDERS_BACKUP=1
     export OF_QUICK_BACKUP_LIST="/boot;/dtbo;/persist;"
     export OF_CHECK_OVERWRITE_ATTEMPTS=1
-    export OF_MAINTAINER="m1882-community"
-
-    # Do NOT force-disable dm-verity/encryption automatically
-    export OF_DONT_PATCH_ENCRYPTED_DEVICE=0
     export OF_KEEP_DM_VERITY=1
 fi
