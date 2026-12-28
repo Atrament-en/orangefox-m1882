@@ -23,7 +23,7 @@ if [ -z "${1:-}" ] && [ -z "${FOX_BUILD_DEVICE:-}" ]; then
 fi
 
 if [ "${1:-}" = "$FDEVICE" ] || [ "${FOX_BUILD_DEVICE:-}" = "$FDEVICE" ]; then
-    # Target / Build metadata (fox_12.1 uses FOX_MAINTAINER_PATCH_VERSION instead of obsolete FOX_VERSION)
+    # Target / Build metadata
     export FOX_TARGET_DEVICES="m1882"
     export TARGET_DEVICE_ALT="m1882,meizu_16th,16th"
     export FOX_BUILD_TYPE="Unofficial"
@@ -47,7 +47,7 @@ if [ "${1:-}" = "$FDEVICE" ] || [ "${FOX_BUILD_DEVICE:-}" = "$FDEVICE" ]; then
     # Tools & Utilities
     export OF_USE_MAGISKBOOT=1
     export OF_USE_MAGISKBOOT_FOR_ALL_PATCHES=1
-    export OF_USE_GREEN_LED=0
+    export OF_USE_LZMA_COMPRESSION=1
     export FOX_ENABLE_APP_MANAGER=1
     export FOX_USE_BASH_SHELL=1
     export FOX_ASH_IS_BASH=1
@@ -55,14 +55,11 @@ if [ "${1:-}" = "$FDEVICE" ] || [ "${FOX_BUILD_DEVICE:-}" = "$FDEVICE" ]; then
     export FOX_USE_SED_BINARY=1
     export FOX_USE_XZ_UTILS=1
     export FOX_USE_NANO_EDITOR=1
-    export FOX_USE_LZMA_COMPRESSION=1
     export FOX_DELETE_AROMAFM=1
-    export FOX_REPLACE_TOOLBOX_GETPROP=1
 
     # Compatibility
     export OF_NO_TREBLE_COMPATIBILITY_CHECK=1
     export OF_SKIP_MULTIUSER_FOLDERS_BACKUP=1
     export OF_QUICK_BACKUP_LIST="/boot;/dtbo;/persist;"
     export OF_CHECK_OVERWRITE_ATTEMPTS=1
-    export OF_KEEP_DM_VERITY=1
 fi
