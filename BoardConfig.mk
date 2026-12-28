@@ -1,4 +1,4 @@
-=#
+#
 # Copyright (C) 2026 OrangeFox Recovery Project
 # Meizu 16th (m1882) - SDM845 - Retrofit Dynamic Partitions
 # Values extracted directly from lineage-22.2-20261222-nightly-m1882-signed.zip
