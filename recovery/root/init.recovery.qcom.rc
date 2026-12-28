@@ -1,0 +1,9 @@
+# Supplementary recovery init for OrangeFox 12.1 on Meizu 16th (m1882)
+on fs
+    setprop sys.usb.ffs.aio_compat 1
+
+on boot
+    setprop sys.usb.config adb
+
+on property:ro.boot.dynamic_partitions=true
+    setprop ro.orangefox.dynamic_partitions true
