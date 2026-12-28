@@ -1,0 +1,87 @@
+name: Build OrangeFox 12.1 (Meizu 16th m1882)
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_variant:
+        description: 'Build variant (eng or userdebug)'
+        required: false
+        default: 'eng'
+        type: choice
+        options:
+          - eng
+          - userdebug
+
+jobs:
+  build:
+    name: Build OrangeFox fox_12.1 for m1882
+    runs-on: ubuntu-22.04
+    timeout-minutes: 240
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout this device tree repository
+        uses: actions/checkout@v4
+        with:
+          path: dt_m1882
+
+      - name: Free up disk space
+        uses: rokibhasansagar/slimhub_actions@main
+
+      - name: Setup swap space (24 GB)
+        uses: pierotofy/set-swap-space@master
+        with:
+          swap-size-gb: 24
+
+      - name: Configure git identity
+        run: |
+          git config --global user.name "GitHub Actions"
+          git config --global user.email "actions@github.com"
+
+      - name: Install Android build dependencies
+        run: |
+          sudo apt-get update
+          git clone https://gitlab.com/OrangeFox/misc/scripts.git ~/scripts
+          cd ~/scripts
+          sudo bash setup/android_build_env.sh
+
+      - name: Sync OrangeFox fox_12.1 sources
+        run: |
+          mkdir -p "${GITHUB_WORKSPACE}/fox_12.1"
+          git clone https://gitlab.com/OrangeFox/sync.git "${GITHUB_WORKSPACE}/of_sync"
+          cd "${GITHUB_WORKSPACE}/of_sync"
+          ./orangefox_sync.sh --branch 12.1 --path "${GITHUB_WORKSPACE}/fox_12.1"
+
+      - name: Copy m1882 device tree into fox_12.1
+        run: |
+          mkdir -p "${GITHUB_WORKSPACE}/fox_12.1/device/meizu/m1882"
+          cp -a "${GITHUB_WORKSPACE}/dt_m1882/." "${GITHUB_WORKSPACE}/fox_12.1/device/meizu/m1882/"
+          rm -rf "${GITHUB_WORKSPACE}/fox_12.1/device/meizu/m1882/.git" "${GITHUB_WORKSPACE}/fox_12.1/device/meizu/m1882/.github"
+          chmod +x "${GITHUB_WORKSPACE}/fox_12.1/device/meizu/m1882/vendorsetup.sh"
+
+      - name: Build OrangeFox recoveryimage
+        run: |
+          cd "${GITHUB_WORKSPACE}/fox_12.1"
+          export ALLOW_MISSING_DEPENDENCIES=true
+          export FOX_BUILD_DEVICE=m1882
+          export LC_ALL=C
+          source build/envsetup.sh
+          lunch "twrp_m1882-${{ inputs.build_variant }}"
+          mka recoveryimage
+
+      - name: Collect artifacts
+        run: |
+          mkdir -p "${GITHUB_WORKSPACE}/out_artifacts"
+          OUT_DIR="${GITHUB_WORKSPACE}/fox_12.1/out/target/product/m1882"
+          ls -lh "$OUT_DIR"
+          find "$OUT_DIR" -maxdepth 2 \( -name "OrangeFox-*.zip" -o -name "OrangeFox-*.img" -o -name "recovery.img" \) -exec cp {} "${GITHUB_WORKSPACE}/out_artifacts/" \;
+          ls -lh "${GITHUB_WORKSPACE}/out_artifacts"
+
+      - name: Upload OrangeFox artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: OrangeFox-fox_12.1-m1882
+          path: out_artifacts/*
+          if-no-files-found: error
+          retention-days: 14
