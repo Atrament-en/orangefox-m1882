@@ -11,14 +11,16 @@ PRODUCT_RETROFIT_DYNAMIC_PARTITIONS := true
 # API level (matches LineageOS 22.2 prop.default)
 PRODUCT_SHIPPING_API_LEVEL := 26
 
-# Fastbootd & logical partition tools
+# Fastbootd, logical partition tools & Qualcomm FBE decryption (keymaster@3.0)
 PRODUCT_PACKAGES += \
     android.hardware.fastboot@1.0-impl-mock \
     fastbootd \
     lptools \
     lpunpack \
     lpmake \
-    lpdump
+    lpdump \
+    qcom_decrypt \
+    qcom_decrypt_fbe
 
 # Ensure recovery init scripts and fstab are included
 PRODUCT_COPY_FILES += \

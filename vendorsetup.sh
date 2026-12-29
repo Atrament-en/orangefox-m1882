@@ -23,11 +23,11 @@ if [ -z "${1:-}" ] && [ -z "${FOX_BUILD_DEVICE:-}" ]; then
 fi
 
 if [ "${1:-}" = "$FDEVICE" ] || [ "${FOX_BUILD_DEVICE:-}" = "$FDEVICE" ]; then
-    # Target / Build metadata
+    # Target / Build metadata (fox_12.1 uses FOX_MAINTAINER_PATCH_VERSION instead of obsolete FOX_VERSION)
     export FOX_TARGET_DEVICES="m1882"
     export TARGET_DEVICE_ALT="m1882,meizu_16th,16th"
     export FOX_BUILD_TYPE="Unofficial"
-    export FOX_MAINTAINER_PATCH_VERSION="1"
+    export FOX_MAINTAINER_PATCH_VERSION="2"
     export FOX_VARIANT="default"
     export OF_MAINTAINER="m1882-community"
 
@@ -43,6 +43,9 @@ if [ "${1:-}" = "$FDEVICE" ] || [ "${FOX_BUILD_DEVICE:-}" = "$FDEVICE" ]; then
     # Dynamic Partitions (5 GiB retrofit super: system + vendor + custom)
     export OF_ENABLE_LPTOOLS=1
     export OF_DYNAMIC_FULL_SIZE=5368709120
+
+    # Keymaster (verified on device: android.hardware.keymaster@3.0-service-qti)
+    export OF_DEFAULT_KEYMASTER_VERSION="3.0"
 
     # Tools & Utilities
     export OF_USE_MAGISKBOOT=1

@@ -103,6 +103,8 @@ TARGET_SYSTEM_PROP += $(DEVICE_PATH)/system.prop
 
 # TWRP / OrangeFox Configuration
 TW_THEME := portrait_hdpi
+TW_CUSTOM_BATTERY_PATH := /sys/class/power_supply/ui_soc
+TW_USE_LEGACY_BATTERY_SERVICES := true
 TW_BRIGHTNESS_PATH := /sys/class/backlight/panel0-backlight/brightness
 TW_MAX_BRIGHTNESS := 255
 TW_DEFAULT_BRIGHTNESS := 180
@@ -120,16 +122,18 @@ TW_INCLUDE_LPTOOLS := true
 TW_HAS_MTP := true
 TW_USE_TOOLBOX := true
 
-# Note: Keep patch dates fresh so recovery accepts Android 15 OTA metadata checks
+# Note: Keep platform patch fresh for Android 15 OTA metadata checks; vendor patch matches actual device
 PLATFORM_VERSION := 16.1.0
 PLATFORM_VERSION_LAST_STABLE := $(PLATFORM_VERSION)
 PLATFORM_SECURITY_PATCH := 2099-12-31
-VENDOR_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
+VENDOR_SECURITY_PATCH := 2020-10-01
 BOOT_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
 
-# Encryption support hooks (requires compatible vendor qseecomd/keymaster blobs if enabling /data decrypt)
-TW_INCLUDE_CRYPTO := false
-TW_INCLUDE_CRYPTO_FBE := false
+# Encryption support (verified on device: encrypted, file/FBE, keymaster@3.0, gatekeeper@1.0)
+BOARD_USES_QCOM_FBE_DECRYPTION := true
+TW_INCLUDE_CRYPTO := true
+TW_INCLUDE_CRYPTO_FBE := true
+TW_INCLUDE_FBE_METADATA_DECRYPT := false
 
 # Debugging
 TWRP_INCLUDE_LOGCAT := true
